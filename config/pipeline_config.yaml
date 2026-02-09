@@ -1,0 +1,34 @@
+# Pipeline configuration for the API-Sourced ETL workflow.
+#
+# Override any of these values by passing CLI arguments to the run script,
+# or by providing your own YAML config file with --config.
+
+extraction:
+  # Base URL of the REST API (no trailing slash)
+  api_base: "https://dev.to/api"
+
+  # Number of pages to fetch from the paginated endpoint
+  pages: 3
+
+  # Number of records per page (Dev.to max is 30)
+  per_page: 30
+
+  # HTTP request timeout in seconds
+  timeout: 30
+
+transformation:
+  # Columns to keep from the normalised JSON response.
+  # These must match the keys returned by pandas json_normalize.
+  columns:
+    - id
+    - title
+    - published_at
+    - url
+    - comments_count
+    - positive_reactions_count
+    - tag_list
+    - user.username
+
+loading:
+  # Path where the final CSV will be written.
+  output_file: "data/output/devto_articles.csv"
